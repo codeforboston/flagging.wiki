@@ -1,5 +1,3 @@
-Obviously, there is a reason why this project exists.
-
 ## The Charles River
 
 ![](https://www.epa.gov/sites/production/files/styles/large/public/2015-04/cr-watershed-map.jpg)
