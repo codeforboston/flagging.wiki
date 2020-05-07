@@ -73,7 +73,7 @@ These are all nice-to-haves.
 
 ### 1. Twitter bot.
 
-Once we flesh out a real data pipeline, we can create a Twitter bot that connects to the data pipeline, and sends out notifications every time a queued task runs successfully..
+Once we flesh out a real data pipeline, we can create a Twitter bot that connects to the data pipeline, and sends out notifications on the quality of the water.
 
 ### 2. Make the website portable.
 
