@@ -2,7 +2,7 @@ We appreciate that you want to contribute to the Flagging project! There are var
 
 The vast majority of contributions to the Flagging site will be code contributions. If you would like to contribute to the Safe Water Project in general, which has more coding and non-coding opportunities to contribute, say hi in our Slack, join our Tuesday meetings, and talk to one of the Safe Water Project's coordinators at the meetings.
 
-## What To Contribute
+## What to Contribute
 
 For now, read [the wiki page about our goals](Short,-Medium,-and-Long-Term-Goals) to get an idea of what we need, and join us on our Tuesday night meetings.
 
