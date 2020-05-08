@@ -134,7 +134,7 @@ def load_keys() -> dict:
     return d
 ```
 
-There's nothing wrong with this code. In fact, in a large company with a bunch of Python engineers, the latter more abstracted code will often be preferable. But between using `contextmanager`, `yield`, `Generator`, `try`, and `finally`, we're getting pretty deep into Python world. The former block of code is a lot easier to grasp if you are a Python beginner.
+There's nothing wrong with this code. In fact, in a large company with a bunch of Python engineers, the latter more abstracted code will often be preferable. But between using `contextmanager`, `yield`, `Generator`, `try`, and `finally`, we're getting pretty deep into Python world. Because the former block of code is a lot easier to grasp if you are a Python beginner, we prefer to use the former code.
 
 Here are 4 tips that can make your code easier for a beginner to grasp:
 
