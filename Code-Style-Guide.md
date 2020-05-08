@@ -26,15 +26,17 @@ Docstrings are triple-quoted strings below functions. They describe what the fun
 
 ```python
 def hello(name: str) -> str:
-    """Returns the ol hello world string."""
+    """This function outputs a greeting to the person whose name is in the first
+    positional argument."""
     return f'Hello, {name}!'
 ```
 
 The docstring is stored in `__doc__`:
 
 ```python
->>> print(hello_world.__doc__)
-Returns the ol hello world string.
+print(hello.__doc__)
+This function outputs a greeting to the person whose name is in the first
+    positional argument.
 ```
 
 There are a few styles for writing docstrings. Sphinx docstrings (sometimes called reST docstrings) are the most popular style because it strikes a balance between aesthetics and ease of manual typing. But for this project, we will use [Google docstrings](https://github.com/google/styleguide/blob/gh-pages/pyguide.md#38-comments-and-docstrings) because they are the most readable and aesthetically appealing, and that is a high priority for our codebase. (I personally prefer Sphinx myself, so if you're sad then I understand!)
