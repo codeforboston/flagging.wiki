@@ -96,16 +96,18 @@ import zipfile
 import yaml
 
 
-def load_keys() -> dict:
-    pwd = bytes(current_app.config['VAULT_PASSWORD'], 'utf-8')
-    file_path = current_app.config['VAULT_FILE']
-    with zipfile.ZipFile(file_path) as f:
+def load_keys_from_vault(
+        vault_password: str,
+        vault_file: str = VAULT_FILE
+) -> dict:
+    pwd = bytes(vault_password, 'utf-8')
+    with zipfile.ZipFile(vault_file) as f:
         with f.open('keys.yml', pwd=pwd, mode='r') as keys_file:
             d = yaml.load(keys_file, Loader=yaml.BaseLoader)
     return d
 ```
 
-You might think, one way to make this code more flexible so we can add more files to `vault.zip`, and possibly more zip files altogether, is to abstract it a little. So you create a function called `open_file_inside_archive` that creates a little context manager for opening files inside of `vault.zip`:
+You might think, one way to make this code more flexible so we can add more files to `vault.zip`, and possibly more zip files altogether, is to abstract it a little. So you create a function called `open_file_in_vault` that creates a little context manager for opening files inside of `vault.zip`:
 
 ```python
 # Hypothetical contents of `keys.py`
@@ -117,10 +119,12 @@ import yaml
 
 
 @contextmanager
-def open_file_inside_vault(file_name: str) -> Generator:
-    pwd = bytes(current_app.config['VAULT_PASSWORD'], 'utf-8')
-    archive_file = current_app.config['VAULT_FILE']
-    with zipfile.ZipFile(archive_file) as f:
+def open_file_in_vault(
+        vault_password: str,
+        vault_file: str = VAULT_FILE
+) -> Generator:
+    pwd = bytes(vault_password, 'utf-8')
+    with zipfile.ZipFile(vault_file) as f:
         vault_file = f.open(file_name, pwd=pwd, mode='r')
         try:
             yield vault_file
@@ -128,13 +132,13 @@ def open_file_inside_vault(file_name: str) -> Generator:
             vault_file.close()
 
 
-def load_keys() -> dict:
-    with open_file_inside_vault('keys.yml') as keys_file:
+def load_keys_from_vault(**kwargs) -> dict:
+    with open_file_in_vault('keys.yml', **kwargs) as keys_file:
         d = yaml.load(keys_file, Loader=yaml.BaseLoader)
     return d
 ```
 
-There's nothing wrong with this code. In fact, in a large company with a bunch of Python engineers, the latter more abstracted code will often be preferable. But between using `contextmanager`, `yield`, `Generator`, `try`, and `finally`, we're getting pretty deep into Python world. Because the former block of code is a lot easier to grasp if you are a Python beginner, we prefer to use the former code. Even if we add another file or two to `vault.zip`, we will still most likely prefer the former code style and add a little repetition to the code.
+There's nothing wrong with this code. In fact, in a large company with a bunch of Python engineers, the latter more abstracted code will often be preferable. But between using `contextmanager`, `yield`, `Generator`, `**kwargs`, `try`, and `finally`, we're getting pretty deep into Python world. Because the former block of code is a lot easier to grasp if you are a Python beginner, we prefer to use the former code. Even if we add another file or two to `vault.zip`, we will still most likely prefer the former code style and add a little repetition to the code.
 
 Here are 4 tips that can make your code easier for a beginner to grasp:
 
