@@ -115,9 +115,7 @@ import yaml
 
 
 @contextmanager
-def open_file_inside_archive(
-        file_name: str,
-) -> Generator:
+def open_file_inside_archive(file_name: str) -> Generator:
     pwd = bytes(current_app.config['VAULT_PASSWORD'], 'utf-8')
     archive_file = current_app.config['VAULT_FILE']
     with zipfile.ZipFile(archive_file) as f:
