@@ -34,7 +34,7 @@ def hello(name: str) -> str:
 The docstring is stored in `__doc__`:
 
 ```python
-print(hello.__doc__)
+>>> print(hello.__doc__)
 This function outputs a greeting to the person whose name is in the first
     positional argument.
 ```
