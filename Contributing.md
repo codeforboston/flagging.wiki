@@ -28,3 +28,7 @@ The basic outline for making contributions is:
 8. Ask someone on the Slack channel to review your Pull Request.
 
 We will review pull requests and discuss them on Tuesday nights at the Code for Boston meetup.
+
+## Development Advice
+
+I _strongly_ recommend using a full-featured IDE for work on this project, as you'll likely want to have multiple terminals and `py` files open simultaneously. [PyCharm](https://www.jetbrains.com/pycharm/) and [Visual Studio Code](https://code.visualstudio.com/) are two very good IDEs that work well to accommodate a web development workflow. 
