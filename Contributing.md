@@ -21,6 +21,7 @@ The basic outline for making contributions is:
 3. Add a remote. (`git remote add upstream https://github.com/codeforboston/safe-water.git`)
 4. Checkout the master branch. (`git checkout master`)
 5. Make your changes! 😃
+6. Make sure your code adheres to the [Code Style Guide](Code-Style-Guide).
 6. Add the relative path(s) of the document(s) you added/changed. (`git add <MY/DOC/PATH/HERE>`)
 6. Commit those changes. (`git commit -m "<DESCRIBE WHAT YOU DID>"`)
 7. On your forked repo, submit a Pull Request to the Code for Boston's `master` branch.
