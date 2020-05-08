@@ -1,0 +1,144 @@
+We're writing Python code for people who are not Python experts, which is the main factor that motivates this code style guide. The TLDR version of the guide is:
+
+1. Use PEP-8.
+2. Use Google docstrings.
+3. Use type-hints for function signatures.
+4. Add more comments than you usually would.
+5. Prioritize simplicity and readability (more than you usually would).
+
+Here is the longer version of the style guide:
+
+## 1. Use PEP-8.
+
+We're sticking strictly to the [PEP 8 Style Guide](https://www.python.org/dev/peps/pep-0008/) for this project, which means all Python code should adhere to the following:
+
+- 80 character line limit in all Python files.
+- 4 space character indents; no tab indents.
+- Use `CamelCase` for class names.
+- Use `lower_snake_case` for functions, variables and methods.
+- Use `UPPER_SNAKE_CASE` for constants.
+
+For yaml files, json files, column names, and more, utilize Pythonic naming conventions-- which means your columns and keys should have a `lower_snake_case` format.
+
+## 2. Use Google docstrings.
+
+Docstrings are triple-quoted strings below functions. They describe what the function does: what it inputs are, what it outputs are, its side-effects, and other expected behaviors:
+
+```python
+def hello(name: str) -> str:
+    """Returns the ol hello world string."""
+    return f'Hello, {name}!'
+```
+
+The docstring is stored in `__doc__`:
+
+```python
+>>> print(hello_world.__doc__)
+Returns the ol hello world string.
+```
+
+There are a few styles for writing docstrings. Sphinx docstrings (sometimes called reST docstrings) are the most popular style because it strikes a balance between aesthetics and ease of manual typing. But for this project, we will use [Google docstrings](https://github.com/google/styleguide/blob/gh-pages/pyguide.md#38-comments-and-docstrings) because they are the most readable and aesthetically appealing, and that is a high priority for our codebase. (I personally prefer Sphinx myself, so if you're sad then I understand!)
+
+```python
+# Google style docstring example
+def hello(name: str) -> str:
+    """This function outputs a greeting to the person whose name is in the first
+    positional argument.
+
+    Args:
+        name (str): The name of a person.
+
+    Returns:
+        str: A greeting addressed to `name`.
+    """
+    return f'Hello, {name}!'
+```
+
+In PyCharm, you can change the default docstring file with `Settings -> Tools -> Python Integrated Tools -> Docstring format`.
+
+## 3. Use type-hints for function signatures.
+
+This codebase is written in Python 3.7, so we definitely support type hints. Additionally, type hints can help make code easier to understand.
+
+```python
+# Good use of type hints (because it is in function signature)
+def hello(name: str) -> str:
+    return f'Hello, {name}!'
+```
+
+However, do _not_ utilize type hints for variable assignment outside the context of defining function signatures. They look weird to people who aren't Java and C coders, and they look doubly weird to beginner programmers.
+
+```python
+# Bad use of type hints (because it is for normal variable assignment)
+my_var: str = 'Foo bar'
+```
+
+## 4. Add more comments than you usually would.
+
+Docstrings should be used to describe a function's inputs, outputs, side-effects, and other expected behaviors. Comments should be used when docstrings are not appropriate, which is usually to describe lines of code or chunks of code, why those lines/chunks exist and what those lines/chunks do.
+
+You should add more comments than you usually would in this code because of the intended audience. Don't go overboard, but don't be shy either.
+
+## 5. Prioritize simplicity and readability (more than you usually would).
+
+We are writing code that will be maintained by people who are not Python experts, which means the code needs to be very easily readable.
+
+A good rule of thumb is to ask yourself: "Would a Python beginner be able to understand this code quickly?" If the answer is no, then ask "is there a way to write my code so a Python beginner could understand it quickly?" If the answer to that question is yes, then write your code that way.
+
+An example can be found in the `keys.py` file. We load our keys with a relatively straightforward function:
+
+```python
+# Contents of `keys.py`
+from flask import current_app
+import zipfile
+import yaml
+
+
+def load_keys() -> dict:
+    pwd = bytes(current_app.config['VAULT_PASSWORD'], 'utf-8')
+    file_path = current_app.config['VAULT_FILE']
+    with zipfile.ZipFile(file_path) as f:
+        with f.open('keys.yml', pwd=pwd, mode='r') as keys_file:
+            d = yaml.load(keys_file, Loader=yaml.BaseLoader)
+    return d
+```
+
+You might think, one way to make this code more flexible so we can add more files to `vault.zip`, and possibly more zip files altogether, is to abstract it a little. So you create a function called `open_file_inside_archive` that creates a little context manager for opening files inside of `vault.zip`:
+
+```python
+# Hypothetical contents of `keys.py`
+from flask import current_app
+from contextlib import contextmanager
+from typing import Generator
+import zipfile
+import yaml
+
+
+@contextmanager
+def open_file_inside_archive(
+        file_name: str,
+) -> Generator:
+    pwd = bytes(current_app.config['VAULT_PASSWORD'], 'utf-8')
+    archive_file = current_app.config['VAULT_FILE']
+    with zipfile.ZipFile(archive_file) as f:
+        try:
+            vault_file = f.open(file_name, pwd=pwd, mode='r')
+            yield vault_file
+        finally:
+            vault_file.close()
+
+
+def load_keys() -> dict:
+    with open_file_inside_vault('keys.yml') as keys_file:
+        d = yaml.load(keys_file, Loader=yaml.BaseLoader)
+    return d
+```
+
+There's nothing wrong with this code. In fact, in a large company with a bunch of Python engineers, the latter more abstracted code will often be preferable. But between using `contextmanager`, `yield`, `Generator`, `try`, and `finally`, we're getting pretty deep into Python world. The former block of code is a lot easier to grasp if you are a Python beginner.
+
+Here are 4 tips that can make your code easier for a beginner to grasp:
+
+1. Avoid metaprogramming packages such as `contextlib`, `importlib`, and `functools` when possible.
+2. Don't be overly scared of a little [WET code](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself#DRY_vs_WET_solutions).
+3. Isolate complicated-but-necessary code from the easy-to-understand code.
+4. Make sure complicated-but-necessary code has clear behavior and input-output specifications, so that you don't need to read every line to understand what it's doing.
