@@ -1,4 +1,4 @@
-As of writing, the only stack decision we've 100% decided on for the website is Python and Flask. This leads to a natural question: why?
+As of writing, the only stack decision we've 100% decided on for the website is Python 3.7 and Flask. This leads to a natural question: why?
 
 ## Why Python?
 
