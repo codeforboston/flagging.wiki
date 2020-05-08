@@ -141,4 +141,4 @@ Here are 4 tips that can make your code easier for a beginner to grasp:
 1. Avoid metaprogramming packages such as `contextlib`, `importlib`, and `functools` when possible.
 2. Don't be overly scared of a little [WET code](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself#DRY_vs_WET_solutions).
 3. Isolate complicated-but-necessary code from the easy-to-understand code.
-4. Make sure complicated-but-necessary code has clear behavior and input-output specifications, so that you don't need to read every line to understand what it's doing.
+4. Make sure complicated-but-necessary code has clear behavior and input-output specifications, so that someone reading the code doesn't need to read every line of the source code to understand what it's doing.
