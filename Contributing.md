@@ -10,22 +10,30 @@ Once the website has an MVP, we will start utilizing the GitHub Issues and GitHu
 
 ## How to Contribute Code
 
-Our project follows a standard Git workflow, currently without branching.
+Our project follows a standard Git workflow. Until we have an MVP, we will be working on the master branch. Once we have an MVP, we will start branching out.
 
 If this is your first time working on a collaborative project with Git, check out this handy [First Contributions guide](https://github.com/firstcontributions/first-contributions).
 
 The basic outline for making contributions is:
 
-1. Fork the project. (https://github.com/codeforboston/safe-water/fork)
-2. Clone your fork. (`git clone https://github.com/<YOUR-USERNAME>/safe-water.git`)
-3. Add a remote. (`git remote add upstream https://github.com/codeforboston/safe-water.git`)
-4. Checkout the master branch. (`git checkout master`)
-5. Make your changes! 😃
-6. Make sure your code adheres to the [Code Style Guide](Code-Style-Guide).
-6. Add the relative path(s) of the document(s) you added/changed. (`git add <MY/DOC/PATH/HERE>`)
-6. Commit those changes. (`git commit -m "<DESCRIBE WHAT YOU DID>"`)
-7. On your forked repo, submit a Pull Request to the Code for Boston's `master` branch.
-8. Ask someone on the Slack channel to review your Pull Request.
+1. Fork the project to your Github: https://github.com/codeforboston/flagging/fork
+
+2. Clone the fork to your computer and add the upstream repo as a remote:
+
+```bash
+git clone https://github.com/<YOUR-USERNAME>/flagging.git
+git remote add upstream https://github.com/codeforboston/flagging.git
+```
+
+3. Checkout a branch. `git checkout -b <my-branch-name>` creates a new branch and checks that one out. If you're working on master (which we will do until we have an MVP), just do `git checkout master`.
+
+4. Make your changes! 😃 Make sure your code adheres to the [Code Style Guide](Code-Style-Guide).
+
+5. Add the the document(s) you added/changed (`git add <MY/DOC/PATH/HERE>`) and then commit those changes (`git commit -m "<DESCRIBE WHAT YOU DID>"`), then push those changes to the 
+
+6. On your Github fork, submit a pull request to the Code for Boston repo. (At the moment, there are no guidelines for submitting PRs, just make sure your PR descriptions are informative.)
+
+7. Ask someone on the Slack channel to review your pull request.
 
 We will review pull requests and discuss them on Tuesday nights at the Code for Boston meetup.
 
