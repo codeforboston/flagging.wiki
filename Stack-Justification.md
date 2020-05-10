@@ -8,6 +8,8 @@ Even if the CRWA does not staff people based on their Python knowledge (we do no
 
 Not only is Python way more popular than PHP in academia, it's [the most popular programming language](http://pypl.github.io/PYPL.html) _in general_. This means that Python is a natural fit for any organization's coding projects that do not have specialized needs for a particular coding language.
 
+There are a lot of disadvantages to building a website in Python, which is why most websites are built in LAMP, MEAN, Ruby on Rails, and other software stacks. Most of the advantages of other frameworks are performance related-- for server side scripting, Python is a very slow language compared to PHP 7; and many modern websites reduce the amount of server side scripting required by processing stuff in users' browsers. Because this website is relatively simple and won't be directly utilized by many people, these advantages of modern web stacks-- designed to build websites that can handle thousands or millions of concurrent users-- don't matter nearly as much as ease of maintainability.
+
 ## Why Flask?
 
 Once we have decided on Python for web development, we need to make a determination on whether to use Django or Flask, the two leading frameworks for building websites in Python.
