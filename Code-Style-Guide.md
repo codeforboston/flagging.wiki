@@ -20,6 +20,8 @@ We're sticking strictly to the [PEP 8 Style Guide](https://www.python.org/dev/pe
 
 For yaml files, json files, column names, and more, utilize Pythonic naming conventions-- which means your columns and keys should have a `lower_snake_case` format.
 
+Preference using 3x double quotes for docstrings, and single quotes for strings unless to avoid escaping `'`.
+
 ## 2. Use Google docstrings.
 
 Docstrings are triple-quoted strings below functions. They describe what the function does: what it inputs are, what it outputs are, its side-effects, and other expected behaviors:
