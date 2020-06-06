@@ -36,9 +36,9 @@ git remote add upstream https://github.com/codeforboston/flagging.git
 
 5. Add the the document(s) you added/changed (`git add <MY/DOC/PATH/HERE>`) and then commit those changes (`git commit -m "<DESCRIBE WHAT YOU DID>"`), then push those changes.
 
-6. On your Github fork, submit a pull request ("PR") to the Code for Boston repo. Describe what you did in your PR. If your PR is related to an issue, tag that Issue number in the PR like this: e.g. `#6`.
+6. On your Github fork, submit a pull request ("PR") to the Code for Boston repo. Describe what you did in your PR (doesn't need to be too detailed). If your PR is related to an issue, tag that Issue number in the PR like this: e.g. `#6`.
 
-7. If a project manager doesn't get to it in 48 hours, ping someone on the Slack channel to review your PR. If there are some changes we'd like first before we can merge it in, I'll discuss with you in the PR comments. If it is good and ready for the code base, then a project manager will say "LGTM" (stands for "looks good to me") and pull it in.
+7. If a project manager doesn't get to it in 24 hours, you can ping someone on the Slack channel to review your PR. If there are some changes we'd like first before we can merge it in, I'll discuss with you in the PR comments. If it is good and ready for the code base, then a project manager will say "LGTM" (stands for "looks good to me") and pull it in.
 
 9. Take a moment to celebrate! 😃 Your code is in the code base, where it will become a valuable contribution to the Charles River Watershed Association.
 
