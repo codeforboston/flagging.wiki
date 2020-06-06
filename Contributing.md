@@ -48,13 +48,14 @@ git remote add upstream https://github.com/codeforboston/flagging.git
 
 11. At the start of our meeting, I will ask if anyone has any objections or concerns in merging the PR. If there are no objections or concerns, I will merge it.
 
-12. Once I accept the PR, run the following:
+12. Once I accept the big merge to master PR on Tuesday night, run the following:
 
 ```shell
 git fetch upstream
-git reset --hard
 git pull
 ```
+
+If you run into any issues running the above, `git stash` or `git reset --hard` (depending on what you want to do) and try again.
 
 ## Development Advice
 
