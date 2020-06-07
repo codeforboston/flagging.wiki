@@ -33,6 +33,7 @@ Good:
 ```python
 import pandas as pd
 df = pd.DataFrame({'my_column_name': [1, 2, 3]})
+```
 
 Bad:
 
