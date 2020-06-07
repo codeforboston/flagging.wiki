@@ -26,7 +26,7 @@
 
 ## Comparison of ORM frameworks:
 
-|              | [SQL-Alchemy](https://github.com/pallets/flask-sqlalchemy) | [Peewee](thttps://github.com/coleifer/peewee) |
+|              | [SQL-Alchemy](https://github.com/pallets/flask-sqlalchemy) | [Peewee](https://github.com/coleifer/peewee) |
 |--------------|------------------------------------------------------------|----------------------------------------------------------------------|
 | Github stars | 3.1k (depends if you count other repos)                    | 7.5k                                                                 |
 | Complexity   | Medium                                                     | Low                                                                  |
