@@ -1,14 +1,16 @@
 We're writing Python code for people who are not Python experts, which is the main factor that motivates this code style guide. The TLDR version of the guide is:
 
-1. Use PEP-8.
-2. Use Google docstrings.
-3. Use type-hints for function signatures.
-4. Add more comments than you usually would.
-5. Prioritize simplicity and readability (more than you usually would).
+1. Use PEP 8.
+2. Use `lower_snake_case` in non-Python structs.
+3. Import one thing per line.
+4. Use Google docstrings.
+5. Use type-hints for function signatures.
+6. Add more comments than you usually would.
+7. Prioritize simplicity and readability (more than you usually would).
 
 Here is the longer version of the style guide:
 
-## 1. Use PEP-8.
+## 1. Use PEP 8.
 
 We're sticking strictly to the [PEP 8 Style Guide](https://www.python.org/dev/peps/pep-0008/) for this project, which means all Python code should adhere to the following:
 
@@ -18,11 +20,42 @@ We're sticking strictly to the [PEP 8 Style Guide](https://www.python.org/dev/pe
 - Use `lower_snake_case` for functions, variables and methods.
 - Use `UPPER_SNAKE_CASE` for constants.
 
-For yaml files, json files, column names, and more, utilize Pythonic naming conventions-- which means your columns and keys should have a `lower_snake_case` format.
+We will also be utilizing the [Google Style Guide for Python](http://google.github.io/styleguide/pyguide.html) as well (which does not conflict with PEP 8).
 
-Preference using 3x double quotes for docstrings, and single quotes for strings unless to avoid escaping `'`.
+In this project, we preference using single-quoted strings `'`. As per the Google Style Guide however, we still use 3x double quotes for docstrings.
 
-## 2. Use Google docstrings.
+## 2. Use `lower_snake_case` in non-Python structs.
+
+For yaml files, json files, column names, etc. columns and keys should have a `lower_snake_case` format:
+
+```python
+import pandas as pd
+
+# GOOD:
+df = pd.DataFrame({'my_column_name': [1, 2, 3]})
+
+# BAD:
+df = pd.DataFrame({'MyColumnName': [1, 2, 3]})
+```
+
+## 3. Import one thing per line.
+
+Good:
+
+```python
+from flask import Flask
+from flask import render_template
+```
+
+Bad:
+
+```python
+from flask import Flask, render_template
+```
+
+The reason why is because the former is more readable. Yes, it will result in much more text, but a few extra bytes or kilobytes never hurt anyone.
+
+## 4. Use Google docstrings.
 
 Docstrings are triple-quoted strings below functions. They describe what the function does: what it inputs are, what it outputs are, its side-effects, and other expected behaviors:
 
@@ -60,7 +93,7 @@ def hello(name: str) -> str:
 
 In PyCharm, you can change the default docstring file with `Settings -> Tools -> Python Integrated Tools -> Docstring format`.
 
-## 3. Use type-hints for function signatures.
+## 5. Use type-hints for function signatures.
 
 This codebase is written in Python 3.7, so we definitely support type hints. Additionally, type hints can help make code easier to understand.
 
@@ -77,13 +110,13 @@ However, do _not_ utilize type hints for variable assignment outside the context
 my_var: str = 'Foo bar'
 ```
 
-## 4. Add more comments than you usually would.
+## 6. Add more comments than you usually would.
 
 Docstrings should be used to describe a function's inputs, outputs, side-effects, and other expected behaviors. Comments should be used when docstrings are not appropriate, which is usually to describe lines of code or chunks of code, why those lines/chunks exist and what those lines/chunks do.
 
 You should add more comments than you usually would in this code because of the intended audience. Don't go overboard, but don't be shy either.
 
-## 5. Prioritize simplicity and readability (more than you usually would).
+## 7. Prioritize simplicity and readability (more than you usually would).
 
 We are writing code that will be maintained by people who are not Python experts, which means the code needs to be very easily readable.
 
