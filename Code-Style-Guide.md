@@ -28,13 +28,16 @@ In this project, we preference using single-quoted strings `'`. As per the Googl
 
 For yaml files, json files, column names, etc. columns and keys should have a `lower_snake_case` format:
 
+Good:
+
 ```python
 import pandas as pd
-
-# GOOD:
 df = pd.DataFrame({'my_column_name': [1, 2, 3]})
 
-# BAD:
+Bad:
+
+```python
+import pandas as pd
 df = pd.DataFrame({'MyColumnName': [1, 2, 3]})
 ```
 
