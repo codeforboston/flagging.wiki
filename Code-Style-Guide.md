@@ -2,11 +2,12 @@ We're writing Python code for people who are not Python experts, which is the ma
 
 1. Use PEP 8.
 2. Use `lower_snake_case` in non-Python structs.
-3. Import one thing per line.
-4. Use Google docstrings.
-5. Use type-hints for function signatures.
-6. Add more comments than you usually would.
-7. Prioritize simplicity and readability (more than you usually would).
+3.
+4. Import one thing per line.
+5. Use Google docstrings.
+6. Use type-hints for function signatures.
+7. Add more comments than you usually would.
+8. Prioritize simplicity and readability (more than you usually would).
 
 Here is the longer version of the style guide:
 
@@ -42,7 +43,27 @@ import pandas as pd
 df = pd.DataFrame({'MyColumnName': [1, 2, 3]})
 ```
 
-## 3. Import one thing per line.
+## 3. Functions, templates, and URL routes should share the same name.
+
+Making everything have predictable names will keep things easier, and this is how we do that.
+
+If you have a web page located at `/hello`, then the function wrapped by `bp.route('/hello')` should be named `hello()`, and it should render a template named `hello.html`.
+
+For pages that route to `/`, use `index.html` as the template and `index()` as the function name.
+
+Folders in the `/templates` directory should adhere to a similar structure as the routes. So if you are working in a blueprint that prefixes to `/foo` and there are two web pages tied to that blueprint that route to `/` and `/bar`, then:
+
+- The templates should be `/templates/foo/index.html` and `/templates/foo/bar.html` respectively.
+- The functions should be named `index()` and `bar()` respectively, but they should be in a module called `/blueprints/foo.py`
+
+There are two exceptions to this so far:
+
+- `/blueprints/flagging.py` is essentially the "index" of the website even though it is not indicated as such in the name. I'm not 100% sure this was the best decision, but it's forgivable as the website is called "flagging."
+- `/templates/base.html` is not tied to any functions; it is simply the base template of the website from which all other templates extend.
+
+There may be more exceptions to this in the future, but in general the principle holds: make everything as predictable and as consistent as you can!
+
+## 4. Import one thing per line.
 
 Good:
 
@@ -59,7 +80,7 @@ from flask import Flask, render_template
 
 The reason why is because the former is more readable. Yes, it will result in much more text, but a few extra bytes or kilobytes never hurt anyone.
 
-## 4. Use Google docstrings.
+## 5. Use Google docstrings.
 
 Docstrings are triple-quoted strings below functions. They describe what the function does: what it inputs are, what it outputs are, its side-effects, and other expected behaviors:
 
@@ -97,9 +118,9 @@ def hello(name: str) -> str:
 
 In PyCharm, you can change the default docstring file with `Settings -> Tools -> Python Integrated Tools -> Docstring format`.
 
-## 5. Use type-hints for function signatures.
+## 6. Use type-hints for function signatures.
 
-This codebase is written in Python 3.7, so we definitely support type hints. Additionally, type hints can help make code easier to understand.
+This code base is written in Python 3.7, so we definitely support type hints. Additionally, type hints can help make code easier to understand.
 
 ```python
 # Good use of type hints (because it is in function signature)
@@ -114,13 +135,13 @@ However, do _not_ utilize type hints for variable assignment outside the context
 my_var: str = 'Foo bar'
 ```
 
-## 6. Add more comments than you usually would.
+## 7. Add more comments than you usually would.
 
 Docstrings should be used to describe a function's inputs, outputs, side-effects, and other expected behaviors. Comments should be used when docstrings are not appropriate, which is usually to describe lines of code or chunks of code, why those lines/chunks exist and what those lines/chunks do.
 
 You should add more comments than you usually would in this code because of the intended audience. Don't go overboard, but don't be shy either.
 
-## 7. Prioritize simplicity and readability (more than you usually would).
+## 8. Prioritize simplicity and readability (more than you usually would).
 
 We are writing code that will be maintained by people who are not Python experts, which means the code needs to be very easily readable.
 
