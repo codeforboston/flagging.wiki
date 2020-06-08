@@ -2,7 +2,7 @@ We're writing Python code for people who are not Python experts, which is the ma
 
 1. Use PEP 8.
 2. Use `lower_snake_case` in non-Python structs.
-3.
+3. Associated functions, templates, and URL routes should share the same name.
 4. Import one thing per line.
 5. Use Google docstrings.
 6. Use type-hints for function signatures.
@@ -43,7 +43,7 @@ import pandas as pd
 df = pd.DataFrame({'MyColumnName': [1, 2, 3]})
 ```
 
-## 3. Functions, templates, and URL routes should share the same name.
+## 3. Associated functions, templates, and URL routes should share the same name.
 
 Making everything have predictable names will keep things easier, and this is how we do that.
 
