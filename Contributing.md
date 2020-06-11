@@ -4,9 +4,11 @@ The vast majority of contributions to the Flagging site will be code contributio
 
 ## What to Contribute
 
-Please utilize the GitHub Issues tab to find a task you want to do.
+Please utilize the GitHub Issues tab to find a task you want to do. Please comment on an issue to indicate you are working on it.
 
-Read [the wiki page about our goals](Short,-Medium,-and-Long-Term-Goals) to get an idea of what our trajectory is. If you want to do something that's not listed as an Issue but is listed in the goals, ask about it in our Tuesday meetings.
+Read [the wiki page about our goals](Short,-Medium,-and-Long-Term-Goals) to get an idea of what our trajectory is.
+
+If you do not see something on the Github issues tab, but you do see it in the goals section, or you've discussed an issue with me, or even if you haven't and want to open an issue regardless, do so!
 
 ## How to Contribute Code
 
