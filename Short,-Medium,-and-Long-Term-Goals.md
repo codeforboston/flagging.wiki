@@ -55,33 +55,17 @@ In addition to adding lots of docstrings and comments, another thing we should d
 
 For documentation, we should also ask CRWA volunteers if they have any questions on how to run the website, and then make sure we document the answers to those questions. We should make sure the documentation on how to set up the website is extremely baseline, which means documenting ostensibly simple things like walking through how to install Python, how to set up pip virtual environments, and how to set requisite environmental variables. We really want to make sure that _anyone_ can deploy this website.
 
-### 3. Logging
+### 3. Cron job handler
 
 **Status: Not started.**
 
-We should at some point add explicit logging functionality to the website, that way we can pass all those informative error messages we wrote to a log.
+### 4. REST API?
 
-### 4. Caching (Redis?)
-
-**Status: Not started.**
-
-We don't want to actually ping these APIs every time we refresh a page due to rate limits and the general slowness of processing API requests every single time a page is refreshed.
-
-We could of course create our own TTL caching system pretty quickly, but for a variety of reasons, it makes more sense to utilize a proven and popular framework such as Redis to handle the middleman data storage stuff.
-
-### 5. Task handling and queuing (Huey?)
-
-**Status: Not started.**
-
-The most proper way to handle the behavior of the website, especially as far as all the data processing is concerned, is to use a service that can queue tasks-- not just for cron jobs, but also to handle multiple simultaneous requests when that occurs.
-
-### 6. REST API?
-
-**Status: Not started.**
+**Status: In progress.**
 
 Eventually it might make sense, as we prepare for long-term goals, to make the model a REST API so it has a common and well-defined signature for interfacing with various services that use the model (the flagging site, and the Twitter app).
 
-### 7. Other usability and QOL improvements
+### 5. Other usability and QOL improvements
 
 **Status: Not started.**
 
