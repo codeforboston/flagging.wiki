@@ -10,7 +10,11 @@ This is an intermediate level Python project that makes heavy use of a lot of li
 
 - [Real Python - Flask by Example](https://realpython.com/flask-by-example-part-1-project-setup/) - Another great Flask tutorial. Like the Flaskr tutorial, we've incorporated some ideas from this tutorial.
 
-- [Flask for Fun and Profit](https://www.youtube.com/watch?v=1ByQhAM5c1I) - Learn some tricks from the creator of Flask himself.
+- [Flask for Fun and Profit](https://www.youtube.com/watch?v=1ByQhAM5c1I) - ~1 hour Youtube video. Learn some tricks from the creator of Flask himself.
+
+- [Flask-bones](https://github.com/cburmeister/flask-bones) - This is an example of a large scale production ready Flask app that uses Postgres and a bunch of other stuff. Our app's base structure is somewhere in complexity between Flask-bones and the Flaskr tutorial. In particular you can see a lot of the design choices the Flask-bones author made are very similar to what we did.
+
+- [The Flask Mega Tutorial](https://blog.miguelgrinberg.com/post/the-flask-mega-tutorial-part-i-hello-world) - The name doesn't lie.
 
 ## Pandas
 
