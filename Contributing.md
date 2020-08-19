@@ -10,6 +10,8 @@ Read [the wiki page about our goals](Short,-Medium,-and-Long-Term-Goals) to get 
 
 If you do not see something on the Github issues tab, but you do see it in the goals section, or you've discussed an issue with me, or even if you haven't and want to open an issue regardless, do so!
 
+We have a "2 week rule." What this means is if you have an issue checked out, and we do not hear from you for 2 consecutive weeks, the issue is assumed open. To note: you are allowed to disappear for weeks at a time! We simply appreciate you being with us, and encourage you to work on a schedule that's flexible. 😊 We just need to strike a balance between avoiding stepping on toes (by allowing you to reserve an issue) and being agile (by letting others take issues based on priority if the issue is not being worked on). If you have not showed up for two weeks but would like to continue to work on a particular issue, please let a project leader know. Otherwise, assume that when you return you'll be working on a different issue than what you checked out.
+
 ## How to Contribute Code
 
 Our project follows a standard Git workflow.
