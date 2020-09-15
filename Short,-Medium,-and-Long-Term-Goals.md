@@ -23,7 +23,7 @@ Note: CRWA currently hosts its homepage on Weebly, which does not support custom
 
 ### 2. Cyanobacteria blueprint
 
-**Status: Not started.**
+**Status: Done! 🎉**
 
 If you look in the code base, you'll see there's a file called `cyanobacteria.py`. As of writing, that file is mostly empty. That file is there as a placeholder for eventually replicating functionality that's in their old PHP website that let them (manually) record cyanobacteria bloom events through a web form. My understanding is that this is not critical to an MVP, but it is definitely something we want to have ready in short order.
 
@@ -31,7 +31,7 @@ Note that this overlaps with developing a database: the Cyanobacteria stuff woul
 
 ### 3. Work on Jinja templates
 
-**Status: In progress.**
+**Status: In progress. (75% done?)**
 
 In the MVP, we may not necessarily do much with the HTML. For example, in the MVP we might just output the `__repr__` of a `dict` and that's that. As a short-term goal, at the very least, we want to translate the old flagging website's template into Jinja.
 
@@ -39,15 +39,21 @@ In the MVP, we may not necessarily do much with the HTML. For example, in the MV
 
 This is where things get fun, and we start making the website look like a real program.
 
-### 1. Unit and integration tests.
+### 1. Database
 
-**Status: In progress.**
+**Status: In progress. (75% done?)**
+
+The APIs take forever to call; we need to store the data in order to make it easier.
+
+### 2. Unit and integration tests.
+
+**Status: In progress. (Halfway?)**
 
 Yes, eventually we will need to write tests for our code. This should be pretty self-explanatory: untested code is broken code.
 
-### 2. Flesh out documentation, comments, and error messages.
+### 3. Flesh out documentation, comments, and error messages.
 
-**Status: Not started.**
+**Status: In progress. (Halfway?)**
 
 Because of who we are building this product for an organization that does not hire explicitly for coding experience in Python, we will eventually need to write a lot of comments and documentation aimed at maintaining the website and interpreting parts of the code that are bit more advanced. To the extent that we can, we should do this as we code. But somewhere in the medium-term phase of this project, we should _really_ make sure the code is documented well. To some more veteran Python coders, the end product will end up looking over-commented.
 
@@ -55,17 +61,17 @@ In addition to adding lots of docstrings and comments, another thing we should d
 
 For documentation, we should also ask CRWA volunteers if they have any questions on how to run the website, and then make sure we document the answers to those questions. We should make sure the documentation on how to set up the website is extremely baseline, which means documenting ostensibly simple things like walking through how to install Python, how to set up pip virtual environments, and how to set requisite environmental variables. We really want to make sure that _anyone_ can deploy this website.
 
-### 3. Cron job handler
+### 4. Cron job handler
 
-**Status: Not started.**
+**Status: Done! 🎉**
 
-### 4. REST API?
+### 5. REST API?
 
 **Status: In progress.**
 
 Eventually it might make sense, as we prepare for long-term goals, to make the model a REST API so it has a common and well-defined signature for interfacing with various services that use the model (the flagging site, and the Twitter app).
 
-### 5. Other usability and QOL improvements
+### 6. Other usability and QOL improvements
 
 **Status: Not started.**
 
